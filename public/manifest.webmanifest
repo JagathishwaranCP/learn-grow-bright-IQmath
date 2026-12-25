@@ -1,0 +1,21 @@
+{
+  "name": "IQmath Technologies",
+  "short_name": "IQmath",
+  "description": "Learn, practise, compete and get job-ready in one place.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1176BF",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/iqmath-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

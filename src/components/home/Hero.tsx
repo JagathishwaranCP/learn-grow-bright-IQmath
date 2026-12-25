@@ -1,93 +1,47 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
-
+import { AppLink } from "@/components/common/AppLink";
+import { HomePhoto } from "@/components/common/HomePhoto";
 import { Button } from "@/components/ui/button";
-import { areas } from "@/lib/site-data";
-
-const points = ["Start free on many activities", "For school, college and working learners"];
+import { useCatalog } from "@/lib/catalog-context";
+import { useSession } from "@/lib/session";
+import { homeHero as homeHeroSeed } from "@/lib/site-data";
 
 export function Hero() {
-  return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -right-32 size-[34rem] rounded-full bg-primary/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 -left-48 size-[24rem] rounded-full bg-brand-green/20 blur-3xl"
-      />
-      <div className="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:py-28">
-        <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 motion-reduce:animate-none">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-navy shadow-soft">
-            <span className="size-2 rounded-full bg-brand-green" aria-hidden="true" />
-            One platform, four ways to grow
-          </p>
-          <h1 className="mt-6 text-4xl font-extrabold text-navy sm:text-5xl lg:text-6xl lg:leading-[1.05]">
-            Learn it. Practise it. <span className="text-primary">Prove it.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-            IQmath Technologies takes you from your first lesson to your first interview with
-            courses, practice, competitions and career resources that work together.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="xl">
-              <Link to="/" hash="learn">
-                Explore the platform <ArrowRight />
-              </Link>
-            </Button>
-            <Button asChild size="xl" variant="outline">
-              <Link to="/" hash="pricing">
-                See what's free
-              </Link>
-            </Button>
-          </div>
-          <ul className="mt-8 flex flex-col gap-2 text-sm text-foreground/80 sm:flex-row sm:gap-6">
-            {points.map((point) => (
-              <li key={point} className="flex items-center gap-2">
-                <Check className="size-4 shrink-0 text-brand-green-ink" aria-hidden="true" />
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
+  const { content } = useCatalog();
+  const { user } = useSession();
+  const homeHero = content.hero;
 
-        <div className="animate-in fade-in slide-in-from-bottom-8 duration-1000 motion-reduce:animate-none">
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-lift sm:p-8">
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Your path</p>
-            <ol className="mt-5 space-y-3">
-              {areas.map((area, index) => (
-                <li key={area.id}>
-                  <Link
-                    to="/"
-                    hash={area.id}
-                    className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl border border-border bg-background p-4 transition-colors hover:border-primary/40 hover:bg-primary-soft"
-                  >
-                    <span
-                      className={
-                        index % 2 === 0
-                          ? "flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground"
-                          : "flex size-11 items-center justify-center rounded-xl bg-brand-green text-navy"
-                      }
-                    >
-                      <area.icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block font-display text-base font-bold text-navy">
-                        {area.number} {area.title}
-                      </span>
-                      <span className="block truncate text-sm text-muted-foreground">
-                        {area.tagline}
-                      </span>
-                    </span>
-                    <ArrowRight
-                      className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary motion-reduce:transform-none"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ol>
+  return (
+    <section className="bg-card">
+      <div className="container-page grid items-center gap-5 py-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:py-6">
+        <div className="relative order-2 overflow-hidden rounded-3xl shadow-lift lg:order-2">
+          <div className="aspect-[2/1] sm:aspect-[16/10] lg:aspect-[4/3]">
+            <HomePhoto src={homeHeroSeed.image} alt="Learners on IQmath" />
+          </div>
+        </div>
+        <div className="order-1 lg:order-1">
+          <p className="text-sm font-semibold tracking-wide text-primary uppercase">IQmath Technologies</p>
+          <h1 className="mt-3 font-display text-[1.75rem] font-extrabold tracking-tight text-navy sm:text-4xl lg:text-5xl">
+            {homeHero.lead} <span className="text-primary">{homeHero.accent}</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">{homeHero.description}</p>
+          <p className="mt-2 max-w-xl text-sm text-muted-foreground">{homeHero.note}</p>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <img src="/icons/hero-learning.png" alt="" className="size-16 object-contain sm:size-24" />
+            <div className="flex flex-wrap gap-2">
+              <Button asChild className="h-11 rounded-full">
+                <AppLink href={user ? "/dashboard" : "/learn/courses"}>
+                  {user ? "Open dashboard" : "Browse courses"}
+                </AppLink>
+              </Button>
+              <Button asChild variant="outline" className="h-11 rounded-full">
+                <AppLink href={user ? "/dashboard/catalog/practice/skills" : "/practice"}>Start practice</AppLink>
+              </Button>
+              {user ? null : (
+                <Button asChild variant="outline" className="h-11 rounded-full">
+                  <AppLink href="/#contact">Get a free demo</AppLink>
+                </Button>
+              )}
+            </div>
           </div>
         </div>
       </div>

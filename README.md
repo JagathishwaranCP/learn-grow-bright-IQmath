@@ -43,16 +43,6 @@ Use reusable components and give setup and deployment steps.
 
 use this logo and color
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0d5cdeaa-2559-4e43-886b-333271cc49f9).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
 ## Development
 
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
@@ -61,5 +51,9 @@ Prefer working locally? You need Node.js and npm — [install with nvm](https://
 git clone <this-repository-url>
 cd <repository-name>
 npm i
+copy .env.example .env
+npm run db:migrate:local
 npm run dev
 ```
+
+Set `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD`, and `ADMIN_SESSION_SECRET` in `.env` before the first admin login. The first Super Admin is created from those values. Admin password-reset email is not connected yet.

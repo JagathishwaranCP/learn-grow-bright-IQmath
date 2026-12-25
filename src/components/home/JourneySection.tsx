@@ -1,24 +1,27 @@
+import { AppLink } from "@/components/common/AppLink";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
-import { platformFacts } from "@/lib/site-data";
 
 const steps = [
-  { title: "Learn", text: "Pick a course or a mentor and build the basics." },
-  { title: "Practice", text: "Drill skills and sit mock tests until it sticks." },
-  { title: "Compete", text: "Test yourself in competitions and hackathons." },
-  { title: "Get hired", text: "Polish your resume and rehearse with mock interviews." },
+  { title: "Learn", text: "Pick a course or a mentor and build the basics.", href: "/learn" },
+  { title: "Practice", text: "Drill skills and sit mock tests until it sticks.", href: "/practice" },
+  { title: "Compete", text: "Test yourself in competitions and hackathons.", href: "/compete" },
+  {
+    title: "Resume and mock interview",
+    text: "Polish your resume and rehearse with a scheduled interview.",
+    href: "/resources/resume",
+  },
 ];
 
 export function JourneySection() {
   return (
-    <section className="bg-navy py-20 text-navy-foreground sm:py-24">
+    <section className="bg-navy py-16 text-navy-foreground sm:py-20">
       <div className="container-page">
         <Reveal>
           <SectionHeading
             onNavy
             eyebrow="How it works"
-            title="A clear route from learning to hiring"
+            title="Learn → Practice → Compete → Resume and mock interview"
             description="Follow the steps in order, or jump straight to the part you need."
           />
         </Reveal>
@@ -31,22 +34,13 @@ export function JourneySection() {
                 </span>
                 <h3 className="mt-4 text-xl font-bold">{step.title}</h3>
                 <p className="mt-2 text-sm text-navy-muted">{step.text}</p>
+                <AppLink href={step.href} className="mt-4 inline-block text-sm font-semibold text-brand-green">
+                  Open
+                </AppLink>
               </li>
             </Reveal>
           ))}
         </ol>
-        <Reveal>
-          <dl className="mt-14 grid gap-8 border-t border-navy-foreground/10 pt-10 text-center sm:grid-cols-3">
-            {platformFacts.map((fact) => (
-              <div key={fact.label}>
-                <dd className="font-display text-5xl font-extrabold text-brand-green">
-                  <Counter value={fact.value} />
-                </dd>
-                <dt className="mt-2 text-sm text-navy-muted">{fact.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
       </div>
     </section>
   );

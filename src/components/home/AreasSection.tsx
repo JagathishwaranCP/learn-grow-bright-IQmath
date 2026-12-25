@@ -1,11 +1,13 @@
 import { AccessBadge } from "@/components/common/AccessBadge";
+import { AppLink } from "@/components/common/AppLink";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/button";
 import { areas } from "@/lib/site-data";
 
 export function AreasSection() {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-12 sm:py-16">
       <div className="container-page">
         <Reveal>
           <SectionHeading
@@ -35,15 +37,17 @@ export function AreasSection() {
                 <p className="mt-4 text-muted-foreground">{area.description}</p>
                 <ul className="mt-6 divide-y divide-border rounded-2xl border border-border">
                   {area.items.map((item) => (
-                    <li
-                      key={item.name}
-                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3"
-                    >
-                      <span className="min-w-0 font-medium text-foreground">{item.name}</span>
+                    <li key={item.name} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3">
+                      <AppLink href={item.href} className="min-w-0 font-medium text-foreground hover:text-primary">
+                        {item.name}
+                      </AppLink>
                       <AccessBadge access={item.access} />
                     </li>
                   ))}
                 </ul>
+                <Button asChild className="mt-5">
+                  <AppLink href={area.href}>Explore {area.title}</AppLink>
+                </Button>
               </article>
             </Reveal>
           ))}

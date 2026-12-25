@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "plyr/dist/plyr.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -135,6 +136,7 @@
   --sidebar-accent-foreground: oklch(0.283 0.068 254.4);
   --sidebar-border: oklch(0.92 0.012 252);
   --sidebar-ring: oklch(0.551 0.141 247.6);
+  --plyr-color-main: var(--primary);
 }
 
 .dark {
@@ -179,7 +181,10 @@
   }
 
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -189,10 +194,52 @@
   }
 
   body {
+    min-height: 100dvh;
+    overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    overflow-wrap: break-word;
+  }
+
+  img,
+  video,
+  iframe,
+  canvas {
+    max-width: 100%;
+  }
+
+  button,
+  a,
+  summary,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 1024px) and (pointer: fine) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    textarea,
+    select {
+      min-height: 2.25rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 1rem;
+    }
   }
 
   h1,
@@ -226,8 +273,125 @@
   width: 100%;
   max-width: 76rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: max(0.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
   @media (min-width: 640px) {
-    padding-inline: 2rem;
+    padding-inline: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  @media (min-width: 1024px) {
+    padding-inline: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}
+
+@utility chip-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  & > * {
+    flex-shrink: 0;
+  }
+  @media (min-width: 640px) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes featured-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.featured-marquee,
+.partner-marquee,
+.home-rail {
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.featured-marquee::-webkit-scrollbar,
+.partner-marquee::-webkit-scrollbar,
+.home-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.home-rail {
+  overflow-x: auto;
+}
+
+.featured-marquee-track,
+.partner-marquee-track {
+  animation: featured-marquee 36s linear infinite;
+}
+
+.partner-marquee-track {
+  animation-duration: 28s;
+}
+
+.featured-marquee:hover .featured-marquee-track,
+.featured-marquee:focus-within .featured-marquee-track,
+.partner-marquee:hover .partner-marquee-track,
+.partner-marquee:focus-within .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes home-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-swap {
+  animation: home-swap 0.35s ease-out;
+}
+
+.plyr__video-embed iframe,
+.course-video .plyr__video-embed iframe {
+  top: -50% !important;
+  height: 200% !important;
+  pointer-events: none !important;
+}
+
+.course-video .plyr,
+.course-video .plyr__video-wrapper,
+.course-video .plyr__video-embed {
+  width: 100%;
+  height: 100%;
+}
+
+.course-video-shield {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-marquee,
+  .partner-marquee {
+    overflow-x: auto;
+  }
+
+  .featured-marquee-track,
+  .partner-marquee-track {
+    animation: none;
+  }
+
+  .home-swap {
+    animation: none;
   }
 }

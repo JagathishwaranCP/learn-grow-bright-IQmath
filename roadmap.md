@@ -1,11 +1,11 @@
 # Roadmap
 
-- [x] Design system + Home page (built; awaiting user approval before other pages)
-- [ ] Learn pages: Courses, Live courses (1:1 mentor), Workshops, Mentorships
-- [ ] Practice pages: Skill Practice, Mock Tests, Hiring Practice, Mock Interviews
-- [ ] Compete pages: Competitions, Hackathons, Campus Challenges
-- [ ] Resources pages: Articles, Coding Practice, Resume Builder
-- [ ] Pricing, Instructors, About, Contact, Refund policy, Terms, Privacy
-- [ ] Sign in / sign up / dashboard (Lovable Cloud)
-- [ ] Razorpay checkout for paid items (needs prices from user)
-- [ ] Waiting on user: prices, what makes IQmath different, instructor details, contact details, refund terms
+- [x] Design system + Home page
+- [x] Unstop-style discovery: nav, search, listing cards, four areas
+- [x] Learn, Practice, Compete, Resources listing and detail pages
+- [x] Sign up / log in / onboarding / dashboard / profile (browser demo auth)
+- [x] Skill practice, mock tests, coding sandbox, resume builder, free limits
+- [ ] Cloud auth, database and real catalog
+- [ ] Razorpay checkout for paid items
+- [ ] Google sign-in, email OTP, Judge0, transactional email
+- [ ] Waiting on user: live prices, contact details, refund terms, instructor details
